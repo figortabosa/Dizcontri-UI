@@ -1,0 +1,101 @@
+<div class="container">
+  <form #pessoaForm="ngForm" (ngSubmit)="salvar(pessoaForm)">
+    <div class="col-12">
+      <h1>{{editando ? 'Edição de' : 'Cadastro de'}} Pessoa</h1>
+    </div>
+    <p-toast ></p-toast>
+    <p-messages [(value)]="msgs1" [enableService]="false"></p-messages>
+    <div class="p-fluid grid">
+      <div class="field col-12 md:col-8 has-danger">
+        <label >Nome</label>
+        <input pInputText type="text" id="nome" name="nome" [(ngModel)]="pessoa.nome" required #nome="ngModel"/>
+        <small *ngIf="nome.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
+      </div>
+      
+      <div class="field col-12 md:col-4">
+        <label >Sexo</label>
+        <p-dropdown [options]="sexos"  [(ngModel)]="pessoa.sexo" name="value" id="sexo" [required]="true" #sexo="ngModel" placeholder="Selecione"
+        optionLabel="label" optionValue="label" [showClear]="true"></p-dropdown>
+        <small *ngIf="sexo.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
+      </div>
+
+      <div class="field col-12 md:col-10">
+        <label >Cpf</label>
+        <p-inputMask id="cpf" mask="999.999.999-99" [(ngModel)]="pessoa.cpf" name="cpf" [required]="true" #cpf="ngModel"></p-inputMask>
+        <small *ngIf="cpf.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
+      </div>
+
+      <div class="field col-12 md:col-2">
+        <label >Nascimento</label>
+        <p-calendar [(ngModel)]="pessoa.data_nascimento" id="data_nascimento" mask="99/99/9999" [required]="true" #data_nascimento="ngModel"
+         [showIcon]="true" dateFormat="dd/mm/yy" name="data_nascimento"></p-calendar>
+         <small *ngIf="data_nascimento.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
+      </div>
+
+      <div class="field col-12 md:col-2">
+        <label >Cep</label>
+        <p-inputMask [(ngModel)]="pessoa.endereco.cep" id="cep" mask="99.999-999" name="cep" placeholder="61.000-000" [required]="true" #cep="ngModel"></p-inputMask>
+        <small *ngIf="cep.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
+      </div>
+
+      <div class="field col-12 md:col-10">
+        <label >Logradouro</label>
+        <input [(ngModel)]="pessoa.endereco.logradouro" id="logradouro" name="logradouro" type="text" required #logradouro="ngModel" pInputText>
+        <small *ngIf="logradouro.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
+      </div>
+
+      <div class="field col-12 md:col-8">
+        <label >Complemento</label>
+        <input type="text" [(ngModel)]="pessoa.endereco.complemento" id="complemento" name="complemento" pInputText>
+      </div>
+
+      <div class="field col-12 md:col-4">
+        <label >Numero</label>
+        <input type="text" [(ngModel)]="pessoa.endereco.numero" id="numero" name="numero" required #numero="ngModel" pInputText>
+        <small *ngIf="numero.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
+      </div>
+
+        <div class="field col-12 md:col-6">
+          <label >Bairro</label>
+          <input type="text" pInputText>
+        </div>
+
+        <div class="field col-12 md:col-5">
+          <label >Cidade</label>
+          <input type="text" [(ngModel)]="pessoa.endereco.cidade" id="cidade" name="cidade" required #cidade="ngModel" pInputText>
+          <small *ngIf="cidade.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
+        </div>
+
+        <div class="field col-12 md:col-1">
+          <label >Uf</label>
+          <input type="text" [(ngModel)]="pessoa.endereco.uf" id="uf" name="uf" required #uf="ngModel" pInputText>
+          <small *ngIf="uf.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
+        </div>
+
+        <div class="field col-12 md:col-6">
+          <label >Telefone</label>
+          <p-inputMask mask="(99)99999-9999" [(ngModel)]="pessoa.contato.telefone"  id="telefone" name="telefone" [required]="true" #telefone="ngModel"></p-inputMask>
+          <small *ngIf="telefone.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
+        </div>
+
+        <div class="field col-12 md:col-6">
+          <label >E-mail</label>
+          <input type="text" [(ngModel)]="pessoa.contato.email" id="email" name="email" [required]="true" #email="ngModel"  pInputText>
+          <small *ngIf="email.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
+        </div>
+
+        <div class="field col-1">
+          
+          <button pButton pRipple type="submit" label="Salvar" ></button>
+        </div>
+
+        <div class="field col-1">
+          <button pButton pRipple type="button" (click)="novo(pessoa)" label="Novo" class="p-button-raised p-button-secondary p-button-text"></button>
+        </div>
+          <div class="field col-3" style="padding-top: 30px;">
+            <a routerLink="/pessoa">Voltar para a pesquisa</a>
+         </div>
+     </div>
+  </form>
+
+</div>
