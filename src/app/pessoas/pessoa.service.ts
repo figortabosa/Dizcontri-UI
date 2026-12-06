@@ -17,7 +17,15 @@ export class PessoaService {
   pessoasUrl = 'http://localhost:8080/dizcontri-api/pessoas';
   pessoasPorNomeUrl = 'http://localhost:8080/dizcontri-api/pessoas/pesquisaPorNome';
   datastring = '';
+  private readonly baseUrl = 'https://viacep.com.br/ws/';
+
   constructor(private http : HttpClient, private toastr: ToastrService) { }
+
+  buscarCep(cep: String): Observable<any> {
+    // A API ViaCEP espera o formato /ws/01001000/json/
+    const url = `${this.baseUrl}${cep}/json/`;
+    return this.http.get(url);
+  }
 
   pesquisar(filtro:any): Promise<any> {
 

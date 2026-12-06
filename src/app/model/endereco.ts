@@ -7,4 +7,5 @@ export class Endereco {
   complemento!: String;
   logradouro!: String;
   numero!: String;
+  bairro!: String;
 }

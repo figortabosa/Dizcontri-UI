@@ -116,6 +116,34 @@ export class PessoaCadastroComponent implements OnInit {
     })
   }
 
+  dadosCep: any;
+  consultarCep(){
+      const cepBuscado = this.pessoa.endereco.cep;
+      const cepLimpo = cepBuscado.replace(/\D/g, '');
+    if (cepLimpo && cepLimpo.length === 8) {
+      this.PessoaService.buscarCep(cepLimpo).subscribe({
+          next: (data) => {
+            this.dadosCep = data;
+            this.pessoa.endereco.logradouro = data.logradouro;
+            this.pessoa.endereco.complemento = data.complemento;
+            this.pessoa.endereco.cidade = data.localidade;
+            this.pessoa.endereco.uf = data.uf;
+            this.pessoa.endereco.bairro = data.bairro;
+            console.log('Dados recebidos:', this.dadosCep);
+          },
+          error: (err) => {
+          console.error('Erro ao buscar CEP:', err);
+        }
+      });
+    }
+     this.dadosCep = null;
+            this.pessoa.endereco.logradouro = "";
+            this.pessoa.endereco.complemento = "";
+            this.pessoa.endereco.cidade = "";
+            this.pessoa.endereco.uf = "";
+            this.pessoa.endereco.bairro = "";
+    }
+
   novo(pessoa:Pessoa){
     this.pessoa = new Pessoa();
     this.router.navigate(['/pessoaCadastro'])
@@ -125,6 +153,5 @@ export class PessoaCadastroComponent implements OnInit {
         const control = this.pessoaForm.get(controlName);
         return control?.invalid && (control.touched || this.formSubmitted);
     }
-    
 
 }

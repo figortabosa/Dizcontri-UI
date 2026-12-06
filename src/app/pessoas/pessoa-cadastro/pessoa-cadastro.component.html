@@ -34,7 +34,8 @@
 
       <div class="field col-12 md:col-2">
         <label >Cep</label>
-        <p-inputMask [(ngModel)]="pessoa.endereco.cep" id="cep" mask="99.999-999" name="cep" placeholder="61.000-000" [required]="true" #cep="ngModel"></p-inputMask>
+        <p-inputMask [(ngModel)]="pessoa.endereco.cep" id="cep" mask="99.999-999" name="cep" placeholder="61.000-000" 
+        [required]="true" #cep="ngModel" (onBlur)="consultarCep()"></p-inputMask>
         <small *ngIf="cep.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
       </div>
 
@@ -57,7 +58,8 @@
 
         <div class="field col-12 md:col-6">
           <label >Bairro</label>
-          <input type="text" pInputText>
+          <input type="text" [(ngModel)]="pessoa.endereco.bairro" id="bairro" name="bairro" required #bairro="ngModel" pInputText>
+          <small *ngIf="bairro.invalid && pessoaForm.submitted" class="p-error">Campo obrigatório.</small>
         </div>
 
         <div class="field col-12 md:col-5">
