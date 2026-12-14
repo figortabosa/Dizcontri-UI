@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { AppRoutingModule } from '../app-routing.module';
+import { RouterModule } from '@angular/router';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { TableModule } from 'primeng/table';
@@ -40,7 +40,7 @@ import {MessageModule} from 'primeng/message';
 
     BrowserModule,
     BrowserAnimationsModule,
-    AppRoutingModule,
+    RouterModule,
     InputTextModule,
     ButtonModule,
     TableModule,

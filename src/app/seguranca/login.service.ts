@@ -14,6 +14,10 @@ export class LoginService {
 
   urlLogin = `${environment.apiUrl}/login`;
 
+  estaAutenticado(): boolean {
+    return localStorage.getItem('token') !== null;
+  }
+
  login(usuario:Usuario){
   return this.http.post(this.urlLogin,JSON.stringify(usuario)).subscribe(data=>{
     var toke = JSON.parse(JSON.stringify(data)).Authorization.split(' ')[1];

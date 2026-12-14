@@ -18,7 +18,6 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { AppRoutingModule } from '../app-routing.module';
 
 
 
@@ -34,7 +33,6 @@ import { AppRoutingModule } from '../app-routing.module';
 
     BrowserModule,
     BrowserAnimationsModule,
-    AppRoutingModule,
     InputTextModule,
     ButtonModule,
     TableModule,
