@@ -5,6 +5,7 @@ import { Injectable } from '@angular/core';
 import { catchError, EMPTY, Observable, throwError } from 'rxjs';
 import * as moment from 'moment';
 import { ToastrService } from 'ngx-toastr';
+import { environment } from '../../environments/environment';
 
 
 
@@ -14,8 +15,8 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class PessoaService {
 
-  pessoasUrl = 'http://localhost:8080/dizcontri-api/pessoas';
-  pessoasPorNomeUrl = 'http://localhost:8080/dizcontri-api/pessoas/pesquisaPorNome';
+  pessoasUrl = `${environment.apiUrl}/pessoas`;
+  pessoasPorNomeUrl = `${this.pessoasUrl}/pesquisaPorNome`;
   datastring = '';
   private readonly baseUrl = 'https://viacep.com.br/ws/';
 

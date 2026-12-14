@@ -3,6 +3,7 @@ import { Usuario } from './../model/usuario';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { error } from '@angular/compiler/src/util';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,7 @@ export class LoginService {
 
   constructor(private http: HttpClient,private router: Router) { }
 
-  urlLogin = 'http://localhost:8080/dizcontri-api/login'
+  urlLogin = `${environment.apiUrl}/login`;
 
  login(usuario:Usuario){
   return this.http.post(this.urlLogin,JSON.stringify(usuario)).subscribe(data=>{
