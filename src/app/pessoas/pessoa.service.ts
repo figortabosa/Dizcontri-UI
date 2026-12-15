@@ -62,7 +62,7 @@ export class PessoaService {
   }
 
   excluir(pessoa:Pessoa) {
-    return this.http.delete(`${this.pessoasUrl}/${pessoa.cod_pessoa}`)
+    return this.http.delete(`${this.pessoasUrl}/${pessoa.cod_pessoa}`, { responseType: 'text' })
     .toPromise()
     .then(() => null);
   }

@@ -71,15 +71,14 @@ pesquisaPorNome(partnome:string){
 }
 
 excluir(pessoa:Pessoa){
-  this.pessoas = this.pessoas.filter((a)=> pessoa.nome !== a.nome);
-  this.pessoaService.excluir(pessoa);
-  this.addMessages();
-}
-
-addMessages() {
-  this.msgs1 = [
-      {severity:'success', summary:'Success', detail:'Message Content'}
-  ]
+  this.pessoaService.excluir(pessoa)
+  .then(() => {
+    this.pessoas = this.pessoas.filter((item) => item.cod_pessoa !== pessoa.cod_pessoa);
+    this.showSuccess();
+  })
+  .catch(() => {
+    this.toastrService.error('Não foi possível excluir a pessoa. Tente novamente.', 'Erro');
+  });
 }
 
 confirm2(pessoa:Pessoa) {
@@ -88,9 +87,7 @@ confirm2(pessoa:Pessoa) {
       header: 'Confirma exclusão!',
       icon: 'pi pi-info-circle',
       accept: () => {
-        this.pessoas = this.pessoas.filter((a)=> pessoa.nome !== a.nome);
-        this.pessoaService.excluir(pessoa);
-        this.showSuccess();
+        this.excluir(pessoa);
       },
       reject: () => {
           this.showError();
